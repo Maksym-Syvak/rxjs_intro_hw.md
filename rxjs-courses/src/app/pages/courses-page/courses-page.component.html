@@ -1,0 +1,34 @@
+<section class="courses-page">
+  <header class="courses-page__header">
+    <h1>Курси</h1>
+    <p>Реактивний пошук за назвою через RxJS</p>
+  </header>
+
+  <label class="search-field" for="course-search">
+    <span class="search-field__label">Пошук</span>
+    <input
+      id="course-search"
+      type="search"
+      placeholder="Введіть назву курсу..."
+      [formControl]="searchControl"
+    />
+  </label>
+
+  @if (filteredCourses$ | async; as courses) {
+    @if (courses.length) {
+      <ul class="course-list">
+        @for (course of courses; track course.id) {
+          <li class="course-card">
+            <h2 class="course-card__title">{{ course.title }}</h2>
+            <p class="course-card__meta">
+              <span>{{ course.category }}</span>
+              <span>{{ course.duration }} год.</span>
+            </p>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="courses-page__empty">Курсів за вашим запитом не знайдено.</p>
+    }
+  }
+</section>
